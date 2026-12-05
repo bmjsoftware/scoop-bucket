@@ -1,0 +1,35 @@
+{
+    "version": "5.27.3",
+    "description": "Free, open-source PC care for Windows. Keeps RAM available, explains every running program in plain words, and adds a health check, cleanup, an uninstaller and a ClamAV scan.",
+    "homepage": "https://bmjsoftware.github.io/yumram/",
+    "license": "GPL-3.0-only",
+    "notes": [
+        "YUMRAM keeps your settings in $persist_dir, so they survive 'scoop update'.",
+        "YUMRAM can also update itself from GitHub. Either way works."
+    ],
+    "url": "https://github.com/bmjsoftware/YumRam/releases/download/v5.27.3/YUMRAM-5.27.3.zip",
+    "hash": "3bd56ef51bb2374db7d337e54619869087c25e0611308f832e8d78a7759b2208",
+    "pre_install": [
+        "'config.json', 'state.json' | ForEach-Object {",
+        "    if (!(Test-Path \"$persist_dir/$_\")) { Set-Content \"$dir/$_\" '{}' -Encoding Ascii }",
+        "}",
+        "if (!(Test-Path \"$persist_dir/uninstall-history.txt\")) { New-Item \"$dir/uninstall-history.txt\" -ItemType File | Out-Null }"
+    ],
+    "shortcuts": [
+        [
+            "YUMRAM.exe",
+            "YUMRAM"
+        ]
+    ],
+    "persist": [
+        "config.json",
+        "state.json",
+        "uninstall-history.txt"
+    ],
+    "checkver": {
+        "github": "https://github.com/bmjsoftware/YumRam"
+    },
+    "autoupdate": {
+        "url": "https://github.com/bmjsoftware/YumRam/releases/download/v$version/YUMRAM-$version.zip"
+    }
+}
