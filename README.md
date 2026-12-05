@@ -17,6 +17,6 @@ scoop install bmjsoftware/yumram
 |---|---|
 | [YUMRAM](https://bmjsoftware.github.io/yumram/) | Free, open-source PC care for Windows. It keeps RAM available, explains every running program in plain words, and adds a health check, cleanup, an uninstaller and a ClamAV scan. No ads, no tracking. |
 
-Manifests update automatically when a new GitHub release comes out. YUMRAM's settings are kept between updates.
+Manifests update automatically when a new GitHub release comes out. YUMRAM's settings, undo lists and history are kept between updates.
 
 Also on winget (pending review): `winget install BMJSoftware.YUMRAM`.

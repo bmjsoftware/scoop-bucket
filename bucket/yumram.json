@@ -4,27 +4,28 @@
     "homepage": "https://bmjsoftware.github.io/yumram/",
     "license": "GPL-3.0-only",
     "notes": [
-        "YUMRAM keeps your settings in $persist_dir, so they survive 'scoop update'.",
+        "YUMRAM keeps its settings and undo lists next to YUMRAM.exe. This bucket copies them to $persist_dir before each update or uninstall, and back after, so they survive 'scoop update'.",
         "YUMRAM can also update itself from GitHub. Either way works."
     ],
     "url": "https://github.com/bmjsoftware/YumRam/releases/download/v5.27.3/YUMRAM-5.27.3.zip",
     "hash": "3bd56ef51bb2374db7d337e54619869087c25e0611308f832e8d78a7759b2208",
     "pre_install": [
-        "'config.json', 'state.json' | ForEach-Object {",
-        "    if (!(Test-Path \"$persist_dir/$_\")) { Set-Content \"$dir/$_\" '{}' -Encoding Ascii }",
-        "}",
-        "if (!(Test-Path \"$persist_dir/uninstall-history.txt\")) { New-Item \"$dir/uninstall-history.txt\" -ItemType File | Out-Null }"
+        "$saved = persistdir $app $global",
+        "if (Test-Path $saved) { Get-ChildItem $saved -File | Copy-Item -Destination $dir -Force }"
+    ],
+    "pre_uninstall": [
+        "$saved = persistdir $app $global",
+        "$data = Get-ChildItem $dir -File | Where-Object { $_.Extension -in '.json', '.txt' }",
+        "if ($data) {",
+        "    New-Item $saved -ItemType Directory -Force | Out-Null",
+        "    $data | Copy-Item -Destination $saved -Force",
+        "}"
     ],
     "shortcuts": [
         [
             "YUMRAM.exe",
             "YUMRAM"
         ]
-    ],
-    "persist": [
-        "config.json",
-        "state.json",
-        "uninstall-history.txt"
     ],
     "checkver": {
         "github": "https://github.com/bmjsoftware/YumRam"
