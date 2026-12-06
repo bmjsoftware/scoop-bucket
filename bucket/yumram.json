@@ -15,7 +15,7 @@
     ],
     "pre_uninstall": [
         "$saved = persistdir $app $global",
-        "$data = Get-ChildItem $dir -File | Where-Object { $_.Extension -in '.json', '.txt' }",
+        "$data = Get-ChildItem $dir -File | Where-Object { $_.Extension -in '.json', '.txt', '.dat' }",
         "if ($data) {",
         "    New-Item $saved -ItemType Directory -Force | Out-Null",
         "    $data | Copy-Item -Destination $saved -Force",
