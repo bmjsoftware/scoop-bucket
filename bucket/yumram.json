@@ -1,24 +1,32 @@
 {
     "version": "5.27.7",
-    "description": "Free, open-source PC care for Windows. Keeps RAM available, explains every running program in plain words, and adds a health check, cleanup, an uninstaller and a ClamAV scan.",
+    "description": "Free, open-source all-in-one PC care for Windows. Keeps RAM free, cleans junk, removes programs completely, checks your security, includes a free VPN, and explains every program in plain words.",
     "homepage": "https://bmjsoftware.github.io/yumram/",
-    "license": "GPL-3.0-only",
+    "license": "GPL-3.0-or-later",
     "notes": [
-        "YUMRAM keeps its settings and undo lists next to YUMRAM.exe. This bucket copies them to $persist_dir before each update or uninstall, and back after, so they survive 'scoop update'.",
+        "YUMRAM keeps its settings, undo backups, threat rules and ClamAV next to YUMRAM.exe. This bucket moves them to $persist_dir before each update or uninstall, and back after, so they survive 'scoop update'.",
         "YUMRAM can also update itself from GitHub. Either way works."
     ],
     "url": "https://github.com/bmjsoftware/YumRam/releases/download/v5.27.7/YUMRAM-5.27.7.zip",
     "hash": "0ff6657f638ee5f7293456d0717b6546089382f152e33ac3f42360d0c5caf612",
     "pre_install": [
         "$saved = persistdir $app $global",
-        "if (Test-Path $saved) { Get-ChildItem $saved -File | Copy-Item -Destination $dir -Force }"
+        "if (Test-Path $saved) {",
+        "    Get-ChildItem $saved -File | Copy-Item -Destination $dir -Force",
+        "    foreach ($d in 'uninstall-backups', 'threat-db', 'clamav') {",
+        "        if (Test-Path \"$saved\\$d\") { Move-Item \"$saved\\$d\" \"$dir\\$d\" -Force }",
+        "    }",
+        "}"
     ],
     "pre_uninstall": [
         "$saved = persistdir $app $global",
         "$data = Get-ChildItem $dir -File | Where-Object { $_.Extension -in '.json', '.txt', '.dat' }",
-        "if ($data) {",
-        "    New-Item $saved -ItemType Directory -Force | Out-Null",
-        "    $data | Copy-Item -Destination $saved -Force",
+        "$dirs = @('uninstall-backups', 'threat-db', 'clamav') | Where-Object { Test-Path \"$dir\\$_\" }",
+        "if ($data -or $dirs) { New-Item $saved -ItemType Directory -Force | Out-Null }",
+        "if ($data) { $data | Copy-Item -Destination $saved -Force }",
+        "foreach ($d in $dirs) {",
+        "    if (Test-Path \"$saved\\$d\") { Remove-Item \"$saved\\$d\" -Recurse -Force }",
+        "    Move-Item \"$dir\\$d\" \"$saved\\$d\"",
         "}"
     ],
     "shortcuts": [
