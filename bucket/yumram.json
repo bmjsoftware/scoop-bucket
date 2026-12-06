@@ -1,5 +1,5 @@
 {
-    "version": "5.27.5",
+    "version": "5.27.6",
     "description": "Free, open-source PC care for Windows. Keeps RAM available, explains every running program in plain words, and adds a health check, cleanup, an uninstaller and a ClamAV scan.",
     "homepage": "https://bmjsoftware.github.io/yumram/",
     "license": "GPL-3.0-only",
@@ -7,8 +7,8 @@
         "YUMRAM keeps its settings and undo lists next to YUMRAM.exe. This bucket copies them to $persist_dir before each update or uninstall, and back after, so they survive 'scoop update'.",
         "YUMRAM can also update itself from GitHub. Either way works."
     ],
-    "url": "https://github.com/bmjsoftware/YumRam/releases/download/v5.27.5/YUMRAM-5.27.5.zip",
-    "hash": "c866ba34382b65db3e1eb5dd3d438214b40aeb06969d706c97e029c2ee2fa503",
+    "url": "https://github.com/bmjsoftware/YumRam/releases/download/v5.27.6/YUMRAM-5.27.6.zip",
+    "hash": "1126f78c93bf69532d6e90b8e004e8fcb667c158d247084223b844c0f3641f47",
     "pre_install": [
         "$saved = persistdir $app $global",
         "if (Test-Path $saved) { Get-ChildItem $saved -File | Copy-Item -Destination $dir -Force }"
