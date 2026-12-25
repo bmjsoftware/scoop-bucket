@@ -3,9 +3,6 @@
     "description": "Free, open-source PC care for Windows.",
     "homepage": "https://bmjsoftware.github.io/yumram/",
     "license": "GPL-3.0-or-later",
-    "notes": [
-        "YUMRAM can also update itself from GitHub. Either way works."
-    ],
     "url": "https://github.com/bmjsoftware/YumRam/releases/download/v5.29.0/YUMRAM-5.29.0.zip",
     "hash": "932e9a1e33192817ef504c5b514148e5eafedf7f57a2c74a404f97f6ab08a788",
     "pre_install": [
